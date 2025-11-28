@@ -2,9 +2,9 @@ package com.example
 
 object CheckoutService {
   def calculateTotal(items: List[String]): Double = {
-    val amount = items.foldLeft(0.0)((acc, x) => if (x == "apple") acc + 0.6
-                                    else if (x == "orange") acc + 0.25
-                                    else acc)
+    val appleAmount = items.count(_ == "apple") * 0.6 / 2
+    val orangeAmount = items.count(_ == "orange") * 0.25 * 2 / 3
+    val amount = appleAmount + orangeAmount
     BigDecimal(amount).setScale(2, BigDecimal.RoundingMode.HALF_UP).toDouble
   }
 }
